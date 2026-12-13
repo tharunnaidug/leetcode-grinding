@@ -3,21 +3,16 @@ public:
     bool isValid(string s) {
         stack<char> st;
 
-
-        for (char x : s) {
-            if (x == '(' || x == '{' || x == '[') {
-                st.push(x);
-            }
-
-            else {
-                if(st.empty())return false;
-                if ((x == ')' && st.top() == '(') ||
-                    (x == '}' && st.top() == '{') ||
-                    (x == ']' && st.top() == '[')) {
+        for(int i=0; i<s.length(); i++){
+            if(s[i]=='(' || s[i]=='{' || s[i]=='[')
+                st.push(s[i]);
+            else{
+                if(st.empty()) return false;
+                if(s[i]==']' && st.top()=='[' || s[i]=='}' && st.top()=='{' || s[i]==')' && st.top()=='('){
                     st.pop();
-                } else{
-                    return false;
                 }
+                else
+                    return false;
             }
         }
 
