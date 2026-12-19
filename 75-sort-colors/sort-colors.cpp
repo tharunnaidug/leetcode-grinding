@@ -8,6 +8,7 @@ public:
                 swap(nums[l],nums[m]);
                 l++,m++;
             }
+
             else if(nums[m]==1){
                 m++;
             }
@@ -15,6 +16,7 @@ public:
                 swap(nums[h],nums[m]);
                 h--;
             }
+            
         }
     }
 };
